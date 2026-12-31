@@ -60,3 +60,13 @@ test('skillDepth counts roles that use a skill', () => {
   assert.ok(skillDepth(ROLES, 'python', ALIASES) >= 4);
   assert.equal(skillDepth(ROLES, 'ansible', ALIASES), 2);
 });
+
+test('shared link with a hyphenated query still matches', () => {
+  const q = hashToQuery('#' + queryToHash('right-sizing'));
+  assert.equal(searchRoles(ROLES, q, ALIASES).roles.length, 1);
+  assert.equal(searchRoles(ROLES, 'right sizing', ALIASES).roles.length, 1);
+});
+
+test('shared link keeps a $ query', () => {
+  assert.equal(hashToQuery('#' + encodeURIComponent(queryToHash('$20k'))), '$20k');
+});

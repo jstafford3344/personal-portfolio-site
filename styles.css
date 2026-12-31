@@ -160,3 +160,8 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 .copy{all:unset;cursor:pointer;font-family:var(--mono);font-size:11px;padding:2px 8px;border:1px solid var(--line);color:var(--mute)}
 .copy:hover{border-color:var(--fg);color:var(--fg)}
 .copy:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+/* review fixes: wrapped (reduced-motion) ticker scrolls away instead of covering the sticky search */
+.tape.static{position:relative;top:auto}
+/* visible keyboard focus on reset buttons */
+.sugg button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.tape button:focus-visible{outline:2px solid #9db4ff;outline-offset:3px}

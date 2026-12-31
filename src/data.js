@@ -135,7 +135,7 @@ export const CASES = [
   {
     kicker: 'Resilience', title: 'A disaster recovery plan the regulator signed off on', metric: '1 hr RTO',
     problem: 'A CFTC-regulated exchange has to show it can survive losing a data center and keep trading.',
-    approach: 'Wrote the DR and business continuity plan across two data centers, AWS and GCP, with runbooks for each failure mode and a quarterly test schedule.',
+    approach: 'Wrote the DR and business continuity plan covering two data centers, AWS and GCP, and set up a quarterly test against the recovery target.',
     result: 'Approved by the CFTC. Tested every quarter against a one-hour recovery time objective.',
     reviewed: false,
   },

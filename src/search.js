@@ -12,7 +12,8 @@ const escapeRegex = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 export function buildPattern(query, aliases) {
   const q = String(query ?? '').trim().toLowerCase();
   if (!q) return null;
-  const source = Object.hasOwn(aliases, q) ? aliases[q] : escapeRegex(q);
+  // spaces and hyphens are interchangeable, so 'right sizing' (as restored from a #right-sizing link) matches 'right-sizing'
+  const source = Object.hasOwn(aliases, q) ? aliases[q] : escapeRegex(q).replace(/[\s-]+/g, '[\\s-]+');
   return new RegExp(`(${source})`, 'gi');
 }
 
@@ -64,7 +65,7 @@ export function queryToHash(q) {
   return String(q ?? '').trim().toLowerCase().replace(/\s+/g, '-');
 }
 
-const SAFE_QUERY = /^[a-z0-9 +./-]{1,40}$/i;
+const SAFE_QUERY = /^[a-z0-9 +./$-]{1,40}$/i;
 
 /** Never throws; returns '' for anything that isn't a plain, short query. */
 export function hashToQuery(hash) {
