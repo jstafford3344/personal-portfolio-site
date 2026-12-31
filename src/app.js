@@ -1,7 +1,9 @@
-import { ROLES, ALIASES, SUGGESTIONS } from './data.js';
+import { ROLES, ALIASES, SUGGESTIONS, BOOK, TAPE } from './data.js';
 import { searchRoles, queryToHash, hashToQuery, escapeHtml } from './search.js';
 import { renderExperience } from './experience.js';
 import { renderChart } from './chart.js';
+import { renderBook } from './book.js';
+import { renderTicker } from './ticker.js';
 
 export const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = (id) => document.getElementById(id);
@@ -74,5 +76,10 @@ onQueryChange((q, result) => {
     ? `<mark>${escapeHtml(q.trim())}</mark> used in ${n} role${n === 1 ? '' : 's'}, highlighted on the chart`
     : 'Search highlights the periods where a skill was used.';
 });
+
+const pick = (q) => setQuery(q, { scroll: true });
+const book = renderBook($('bids'), $('asks'), BOOK, ROLES, ALIASES, { onPick: pick });
+onQueryChange((q) => book.press(q));
+renderTicker($('tape-wrap'), $('tape'), TAPE, { onPick: pick, reduceMotion });
 
 setQuery(hashToQuery(location.hash));

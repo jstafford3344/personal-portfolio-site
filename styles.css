@@ -124,3 +124,8 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
   .job{grid-template-columns:1fr;gap:8px}.foot{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* ticker: static under reduced motion; focus pauses */
+.tape:focus-within .tape-in{animation-play-state:paused}
+.tape.static{white-space:normal}
+.tape.static .tape-in{animation:none;flex-wrap:wrap;gap:8px 28px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.book-f{border-bottom:0;border-top:1px solid var(--line);padding-top:6px}
