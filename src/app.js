@@ -1,9 +1,10 @@
-import { ROLES, ALIASES, SUGGESTIONS, BOOK, TAPE } from './data.js';
+import { ROLES, ALIASES, SUGGESTIONS, BOOK, TAPE, CASES } from './data.js';
 import { searchRoles, queryToHash, hashToQuery, escapeHtml } from './search.js';
 import { renderExperience } from './experience.js';
 import { renderChart } from './chart.js';
 import { renderBook } from './book.js';
 import { renderTicker } from './ticker.js';
+import { renderCases } from './cases.js';
 
 export const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = (id) => document.getElementById(id);
@@ -81,5 +82,6 @@ const pick = (q) => setQuery(q, { scroll: true });
 const book = renderBook($('bids'), $('asks'), BOOK, ROLES, ALIASES, { onPick: pick });
 onQueryChange((q) => book.press(q));
 renderTicker($('tape-wrap'), $('tape'), TAPE, { onPick: pick, reduceMotion });
+renderCases($('cases'), CASES);
 
 setQuery(hashToQuery(location.hash));

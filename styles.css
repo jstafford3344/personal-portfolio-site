@@ -129,3 +129,26 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 .tape.static{white-space:normal}
 .tape.static .tape-in{animation:none;flex-wrap:wrap;gap:8px 28px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .book-f{border-bottom:0;border-top:1px solid var(--line);padding-top:6px}
+/* selected work */
+.work{margin-top:48px}
+.sec-h{display:flex;justify-content:space-between;align-items:baseline;margin:0;padding-bottom:12px;border-bottom:1.5px solid var(--fg);font-size:28px;font-weight:700;letter-spacing:-.03em}
+.cases{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line)}
+.case{padding:22px 24px 24px 0;display:flex;flex-direction:column;gap:10px;min-width:0;border-bottom:1px solid var(--line)}
+.case:nth-child(even){padding-left:24px;padding-right:0;border-left:1px solid var(--line)}
+.case:nth-last-child(-n+2){border-bottom:0}
+.case .k{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.case h3{margin:0;font-size:20px;font-weight:700;letter-spacing:-.02em;line-height:1.25;text-wrap:balance}
+.case .metric{font-size:40px;font-weight:700;letter-spacing:-.04em;color:var(--acc);line-height:1;font-variant-numeric:tabular-nums}
+.case .tabs{display:flex;gap:2px;border-bottom:1px solid var(--line)}
+.case .tabs button{all:unset;cursor:pointer;font-family:var(--mono);font-size:12px;padding:7px 10px;color:var(--mute);border-bottom:2px solid transparent;margin-bottom:-1px}
+.case .tabs button:hover{color:var(--fg)}
+.case .tabs button[aria-selected="true"]{color:var(--fg);border-color:var(--acc)}
+.case .tabs button:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+.case p{margin:0;line-height:1.6;font-size:15.5px;min-height:5em}
+.search{margin-top:40px}
+@media (max-width:860px){
+  .cases{grid-template-columns:1fr}
+  .case,.case:nth-child(even){padding:20px 0;border-left:0}
+  .case:nth-last-child(-n+2){border-bottom:1px solid var(--line)}
+  .case:last-child{border-bottom:0}
+}
