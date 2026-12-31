@@ -1,6 +1,7 @@
 import { ROLES, ALIASES, SUGGESTIONS } from './data.js';
 import { searchRoles, queryToHash, hashToQuery, escapeHtml } from './search.js';
 import { renderExperience } from './experience.js';
+import { renderChart } from './chart.js';
 
 export const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = (id) => document.getElementById(id);
@@ -53,10 +54,25 @@ function tickClock() {
 tickClock();
 setInterval(tickClock, 15000);
 
-// Later modules register listeners before the first render.
-export async function boot(extraSetup = []) {
-  for (const fn of extraSetup) fn();
-  setQuery(hashToQuery(location.hash));
-}
+// ---- instruments ----
+const chart = renderChart($('chart'), ROLES, {
+  reduceMotion,
+  onSelect(i) {
+    setQuery('');
+    requestAnimationFrame(() => {
+      const el = $(`job${i}`);
+      el.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+      el.classList.add('flash');
+      setTimeout(() => el.classList.remove('flash'), 1400);
+    });
+  },
+});
+onQueryChange((q, result) => {
+  chart.highlight(result.matchedIndices);
+  const n = result.matchedIndices.length;
+  $('legend').innerHTML = q.trim()
+    ? `<mark>${escapeHtml(q.trim())}</mark> used in ${n} role${n === 1 ? '' : 's'}, highlighted on the chart`
+    : 'Search highlights the periods where a skill was used.';
+});
 
-boot();
+setQuery(hashToQuery(location.hash));

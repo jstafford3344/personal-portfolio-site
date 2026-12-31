@@ -69,6 +69,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 #chart .pt:hover circle.o,#chart .pt.sel circle.o{r:7;fill:var(--acc)}
 #chart .lbl{fill:var(--fg);font-family:var(--sans);font-size:11px;font-weight:600}
 #chart .now{fill:var(--bid)}
+#chart .xh{pointer-events:none}
 #chart .xh line{stroke:var(--acc);stroke-dasharray:3 3}
 #chart .xh rect{fill:var(--fg)}
 #chart .xh text{fill:var(--bg);font-family:var(--mono);font-size:10.5px;font-weight:700}
