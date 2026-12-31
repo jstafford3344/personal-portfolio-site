@@ -1,0 +1,37 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import * as data from '../src/data.js';
+const { ROLES, ALIASES, SUGGESTIONS, TAPE, BOOK, CASES, CONTACT } = data;
+
+test('ROLES has 8 roles, newest first, SRE current', () => {
+  assert.equal(ROLES.length, 8);
+  assert.equal(ROLES[0].co, 'Sporttrade');
+  assert.equal(ROLES[0].title, 'Site Reliability Engineer');
+  assert.equal(ROLES[0].end, null);
+  assert.equal(ROLES.at(-1).co, 'City Year');
+  for (let i = 1; i < ROLES.length; i++) assert.ok(ROLES[i].start < ROLES[i - 1].start, `start order at ${i}`);
+});
+
+test('every role has bullets and levels run 8 down to 1', () => {
+  ROLES.forEach((r, i) => {
+    assert.ok(r.bullets.length >= 1);
+    assert.equal(r.level, 8 - i);
+  });
+});
+
+test('CASES has 4 complete case studies', () => {
+  assert.equal(CASES.length, 4);
+  for (const c of CASES) for (const k of ['problem', 'approach', 'result', 'title', 'metric']) assert.ok(c[k]?.trim(), k);
+});
+
+test('no banned content anywhere in the data', () => {
+  const all = JSON.stringify(data);
+  assert.doesNotMatch(all, /219-7841|\(215\)|open to|available for|hire me|st-admin|st-devops|lifeboat|PR #|CVE-/i);
+});
+
+test('all search entry points have non-empty queries', () => {
+  for (const q of [...TAPE.map(t => t.query), ...BOOK.bids.map(b => b.query), ...BOOK.asks.map(b => b.query), ...SUGGESTIONS])
+    assert.ok(typeof q === 'string' && q.trim());
+  assert.ok(Object.keys(ALIASES).length > 0);
+  assert.deepEqual(Object.keys(CONTACT).sort(), ['domain', 'linkedin', 'user']);
+});

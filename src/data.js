@@ -1,0 +1,166 @@
+// All site content lives here. Edit this file to update the portfolio;
+// layout and behaviour code never needs to change for content updates.
+
+/** Roles, newest first. start/end are fractional years (month / 12); end: null = current. */
+export const ROLES = [
+  {
+    co: 'Sporttrade', title: 'Site Reliability Engineer', dates: 'Nov 2023 – Present',
+    start: 2023.83, end: null, level: 8, short: 'SRE',
+    bullets: [
+      'Own infrastructure for a CFTC-regulated exchange across two data centers (Proxmox, Ceph, FortiGate), AWS and GCP.',
+      'Wrote the disaster recovery and business continuity plan (DR/BCP), approved by the CFTC and tested quarterly against a one-hour RTO.',
+      'Maintain 99.9% production uptime, monitoring latency, error rates and availability in Datadog.',
+      'Saved $20K per year through right-sizing and FinOps reviews of cloud, data center and hardware spend.',
+      'Run four Kubernetes clusters (three GKE, one EKS) plus Helm, Istio, Teleport, Jenkins, SonarQube and Artifactory.',
+      'Build golden images for 24 Linux servers with Packer, Ansible and Digital Rebar.',
+      'Upgraded Debian across the fleet with no downtime.',
+      'Build CI/CD pipelines with Jenkins, Ansible and Terraform for push-button deployments.',
+      'Set up VPN, firewall and ITCH market data connectivity for market makers and partners.',
+      'Administer PostgreSQL, including Google Cloud SQL replication and storage.',
+      'Performance-test the matching engine to benchmark releases.',
+      'Build Python and Go services that automate work for Operations teams.',
+    ],
+  },
+  {
+    co: 'Sporttrade', title: 'Trading Operations Manager', dates: 'Mar 2022 – Nov 2023',
+    start: 2022.17, end: 2023.83, level: 7, short: 'Trading Ops',
+    bullets: [
+      'Managed nine Market Operations Specialists covering up to 100 games and 20K outcomes a day, seven days a week.',
+      "Primary contact for the exchange's two market makers; onboarded both, including connectivity and FIX protocol questions.",
+      "Consumed Sportradar and BetGenius game-state feeds and delivered them over the exchange's in-house messaging protocol.",
+      'Reconciled daily market-maker PnL and built Python (Streamlit) tools to find breaks.',
+      'Wrote runbooks for operating the exchange, listing reference data, and halting and settling outcomes.',
+    ],
+  },
+  {
+    co: 'Sporttrade', title: 'Lead Technical Operations Engineer', dates: 'Apr 2021 – Mar 2022',
+    start: 2021.25, end: 2022.17, level: 6, short: 'Lead TechOps',
+    bullets: [
+      'Joined before launch and wrote all the Ansible that starts trading sessions, connects clients and opens trading each day.',
+      'Cut exchange startup, shutdown and settlement from about 30 minutes to 5 through automation.',
+      'Tech lead for Tier 3 application and network support for market makers.',
+      'Configured Datadog monitoring, alerting and executive dashboards.',
+    ],
+  },
+  {
+    co: 'Nasdaq Fixed Income', title: 'Systems Operations Analyst', dates: 'Oct 2020 – Apr 2021',
+    start: 2020.75, end: 2021.25, level: 5, short: 'Nasdaq',
+    bullets: [
+      'Maintained Linux hosts to keep the platform up through trading hours.',
+      'Automated routine tasks such as creating client application instances with Bash and Python.',
+      'Led incident management for production issues.',
+    ],
+  },
+  {
+    co: 'Nasdaq Fixed Income', title: 'Senior Client Services Analyst', dates: 'Jun 2018 – Oct 2020',
+    start: 2018.42, end: 2020.75, level: 4, short: '',
+    bullets: [
+      'Received the Nasdaq CEO Award for migrating the NFI matching engine to Nasdaq Financial Framework.',
+      'Resolved FIX and OUCH order entry and ITCH market data issues for member firms.',
+      'Ran order entry and drop copy conformance testing for new member firms.',
+      'Supported trading in Treasuries, bills, when-issues, curves and swaps.',
+    ],
+  },
+  {
+    co: 'Billtrust', title: 'Senior Client Services Representative', dates: 'Oct 2017 – May 2018',
+    start: 2017.75, end: 2018.42, level: 3, short: 'Billtrust',
+    bullets: [
+      'Debugged Python scripts and XML parsers that turned billing files into electronic invoices.',
+      'Used SQL to resolve invoice delivery and data integrity issues.',
+    ],
+  },
+  {
+    co: 'SofterWare', title: 'Client Relations & Technical Support', dates: 'Sep 2014 – Oct 2017',
+    start: 2014.67, end: 2017.75, level: 2, short: 'SofterWare',
+    bullets: [
+      'Drove annual recurring revenue to 106% of target.',
+      'Built Salesforce dashboards with early-warning indicators for at-risk clients.',
+      'Supported DonorPerfect and EZCare clients using MySQL.',
+    ],
+  },
+  {
+    co: 'City Year', title: 'Corps Member, Project & Team Leader', dates: 'Jan 2012 – Jun 2014',
+    start: 2012, end: 2014.5, level: 1, short: 'City Year',
+    bullets: ['Served in Philadelphia and Jacksonville, moving from Corps Member to Team Leader.'],
+  },
+];
+
+/** Search aliases: lowercase query -> trusted regex source (no capture groups). */
+export const ALIASES = {
+  kubernetes: 'kubernetes|gke|eks', k8s: 'kubernetes|gke|eks',
+  terraform: 'terraform', ansible: 'ansible',
+  linux: 'linux|debian', datadog: 'datadog|monitor',
+  aws: 'aws', gcp: 'gcp|google cloud|cloud sql|gke', postgresql: 'postgresql',
+  networking: 'vpn|firewall|fortigate|connectivity|network',
+  python: 'python|streamlit', go: '\\bgo\\b', sql: 'sql',
+  fix: '\\bfix\\b|ouch|order entry|drop copy', itch: 'itch|market data',
+  leadership: 'managed|tech lead|team leader|primary contact|led incident',
+  'disaster recovery': 'disaster recovery|dr/bcp|rto', dr: 'disaster recovery|dr/bcp|rto',
+  automation: 'automat|ansible|terraform|pipeline',
+  monitoring: 'datadog|monitor|alert|dashboards',
+  uptime: 'uptime', finops: 'finops|\\$20k',
+};
+
+export const SUGGESTIONS = ['kubernetes', 'FIX', 'disaster recovery', 'automation', 'python', 'monitoring', 'leadership', 'networking'];
+
+export const TAPE = [
+  { label: 'UPTIME', value: '99.9%', delta: '▲', tone: 'up', query: 'uptime' },
+  { label: 'OPEN TIME', value: '30m→5m', delta: '▼83%', tone: 'up', query: 'automation' },
+  { label: 'FINOPS', value: '$20K/yr', delta: '▲', tone: 'up', query: 'finops' },
+  { label: 'RTO', value: '1h', delta: 'CFTC ✓', tone: 'up', query: 'disaster recovery' },
+  { label: 'K8S', value: '4 clusters', delta: 'GKE·EKS', tone: 'flat', query: 'kubernetes' },
+  { label: 'FLEET', value: '24 hosts', delta: 'DEBIAN', tone: 'flat', query: 'linux' },
+  { label: 'OUTCOMES/DAY', value: '20K', delta: '▲', tone: 'up', query: 'leadership' },
+  { label: 'FIX·OUCH·ITCH', value: 'CONNECTED', delta: '●', tone: 'up', query: 'fix' },
+  { label: 'NASDAQ', value: 'CEO AWARD', delta: '★', tone: 'flat', query: 'nasdaq' },
+];
+
+export const BOOK = {
+  bids: [
+    { name: 'Kubernetes', query: 'kubernetes' }, { name: 'Ansible', query: 'ansible' },
+    { name: 'Linux', query: 'linux' }, { name: 'Datadog', query: 'datadog' },
+    { name: 'Networking', query: 'networking' }, { name: 'Terraform', query: 'terraform' },
+    { name: 'GCP', query: 'gcp' }, { name: 'PostgreSQL', query: 'postgresql' },
+  ],
+  asks: [
+    { name: 'Python', query: 'python' }, { name: 'Leadership', query: 'leadership' },
+    { name: 'SQL', query: 'sql' }, { name: 'FIX / OUCH', query: 'fix' },
+    { name: 'ITCH / market data', query: 'itch' }, { name: 'Automation', query: 'automation' },
+    { name: 'Go', query: 'go' }, { name: 'DR / BCP', query: 'dr' },
+  ],
+};
+
+/** Selected work. `problem` copy is drafted; set reviewed: true once Joseph has checked it. */
+export const CASES = [
+  {
+    kicker: 'Resilience', title: 'A disaster recovery plan the regulator signed off on', metric: '1 hr RTO',
+    problem: 'A CFTC-regulated exchange has to show it can survive losing a data center and keep trading.',
+    approach: 'Wrote the DR and business continuity plan across two data centers, AWS and GCP, with runbooks for each failure mode and a quarterly test schedule.',
+    result: 'Approved by the CFTC. Tested every quarter against a one-hour recovery time objective.',
+    reviewed: false,
+  },
+  {
+    kicker: 'Automation', title: 'Opening a new exchange every morning, automatically', metric: '30 → 5 min',
+    problem: 'Before launch, starting a trading session, connecting clients and settling markets were manual, multi-step procedures.',
+    approach: 'Wrote all of the Ansible that starts sessions, connects clients and opens trading, plus scripts to halt trading, update reference data and shut down.',
+    result: 'Startup, shutdown and settlement dropped from about 30 minutes to 5.',
+    reviewed: false,
+  },
+  {
+    kicker: 'Operations', title: 'Upgrading an exchange fleet without downtime', metric: '0 min down',
+    problem: '24 production Linux servers needed a Debian upgrade on a platform that trades seven days a week.',
+    approach: 'Built golden images with Packer, Ansible and Digital Rebar, proved them in non-production, then rolled changes out during off-hours windows.',
+    result: 'Fleet-wide upgrade completed with no production downtime.',
+    reviewed: false,
+  },
+  {
+    kicker: 'Cost', title: 'Right-sizing cloud and data center spend', metric: '$20K / yr',
+    problem: 'Spend across GCP, AWS and data center hardware needed a regular review against what the exchange actually used.',
+    approach: 'Ran FinOps reviews of each environment and right-sized workloads and hardware.',
+    result: 'About $20K saved every year.',
+    reviewed: false,
+  },
+];
+
+/** Email is assembled at runtime so it never appears whole in the HTML source. */
+export const CONTACT = { user: 'jstafford3344', domain: 'gmail.com', linkedin: 'linkedin.com/in/joseph-stafford-38082a34' };
