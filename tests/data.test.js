@@ -35,3 +35,7 @@ test('all search entry points have non-empty queries', () => {
   assert.ok(Object.keys(ALIASES).length > 0);
   assert.deepEqual(Object.keys(CONTACT).sort(), ['domain', 'linkedin', 'user']);
 });
+
+test('every case study has been reviewed by Joseph before launch', () => {
+  for (const c of CASES) assert.equal(c.reviewed, true, c.title);
+});

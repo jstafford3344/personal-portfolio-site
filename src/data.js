@@ -137,28 +137,28 @@ export const CASES = [
     problem: 'A CFTC-regulated exchange has to show it can survive losing a data center and keep trading.',
     approach: 'Wrote the DR and business continuity plan covering two data centers, AWS and GCP, and set up a quarterly test against the recovery target.',
     result: 'Approved by the CFTC. Tested every quarter against a one-hour recovery time objective.',
-    reviewed: false,
+    reviewed: true,
   },
   {
     kicker: 'Automation', title: 'Opening a new exchange every morning, automatically', metric: '30 → 5 min',
     problem: 'Before launch, starting a trading session, connecting clients and settling markets were manual, multi-step procedures.',
     approach: 'Wrote all of the Ansible that starts sessions, connects clients and opens trading, plus scripts to halt trading, update reference data and shut down.',
     result: 'Startup, shutdown and settlement dropped from about 30 minutes to 5.',
-    reviewed: false,
+    reviewed: true,
   },
   {
     kicker: 'Operations', title: 'Upgrading an exchange fleet without downtime', metric: '0 min down',
     problem: '24 production Linux servers needed a Debian upgrade on a platform that trades seven days a week.',
     approach: 'Built golden images with Packer, Ansible and Digital Rebar, proved them in non-production, then rolled changes out during off-hours windows.',
     result: 'Fleet-wide upgrade completed with no production downtime.',
-    reviewed: false,
+    reviewed: true,
   },
   {
     kicker: 'Cost', title: 'Right-sizing cloud and data center spend', metric: '$20K / yr',
     problem: 'Spend across GCP, AWS and data center hardware needed a regular review against what the exchange actually used.',
     approach: 'Ran FinOps reviews of each environment and right-sized workloads and hardware.',
     result: 'About $20K saved every year.',
-    reviewed: false,
+    reviewed: true,
   },
 ];
 
