@@ -15,7 +15,7 @@ export const ROLES = [
       'Build golden images for 24 Linux servers with Packer, Ansible and Digital Rebar.',
       'Upgraded Debian across the fleet with no downtime.',
       'Build CI/CD pipelines with Jenkins, Ansible and Terraform for push-button deployments.',
-      'Set up VPN, firewall and ITCH market data connectivity for market makers and partners.',
+      'Set up VPN and firewall connectivity for market makers and partners.',
       'Administer PostgreSQL, including Google Cloud SQL replication and storage.',
       'Performance-test the matching engine to benchmark releases.',
       'Build Python and Go services that automate work for Operations teams.',
