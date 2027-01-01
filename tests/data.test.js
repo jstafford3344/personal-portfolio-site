@@ -47,7 +47,7 @@ test('skills book: no Leadership level, one combined trading-protocols level, pe
   assert.ok(!names.some((n) => /^FIX \/ OUCH$|^ITCH/.test(n)), 'protocols should be one entry');
   const proto = BOOK.asks.find((a) => /protocol/i.test(a.name));
   assert.ok(proto, 'trading protocols entry');
-  assert.equal(skillDepth(ROLES, proto.query, ALIASES), 2); // Trading Ops (FIX), Nasdaq Client Svcs (FIX/OUCH/ITCH)
+  assert.equal(skillDepth(ROLES, proto.query, ALIASES), 1); // Nasdaq Client Svcs (FIX/OUCH/ITCH)
   const perf = BOOK.asks.find((a) => /performance/i.test(a.name));
   assert.ok(perf && skillDepth(ROLES, perf.query, ALIASES) >= 1);
   assert.equal(BOOK.asks.length, BOOK.bids.length);
@@ -56,4 +56,8 @@ test('skills book: no Leadership level, one combined trading-protocols level, pe
 test('SRE partner-connectivity bullet says connectivity, not ITCH market data', () => {
   const b = ROLES[0].bullets.find((x) => /market makers and partners/.test(x));
   assert.equal(b, 'Set up VPN and firewall connectivity for market makers and partners.');
+});
+
+test('no Sporttrade role mentions FIX (the exchange does not offer it)', () => {
+  for (const r of ROLES.filter((r) => r.co === 'Sporttrade')) for (const b of r.bullets) assert.doesNotMatch(b, /\bFIX\b/, b);
 });

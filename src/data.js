@@ -26,7 +26,7 @@ export const ROLES = [
     start: 2022.17, end: 2023.83, level: 7, short: 'Trading Ops',
     bullets: [
       'Managed nine Market Operations Specialists covering up to 100 games and 20K outcomes a day, seven days a week.',
-      "Primary contact for the exchange's two market makers; onboarded both, including connectivity and FIX protocol questions.",
+      "Primary contact for the exchange's two market makers; onboarded both, including connectivity and exchange protocol questions.",
       "Consumed Sportradar and BetGenius game-state feeds and delivered them over the exchange's in-house messaging protocol.",
       'Reconciled daily market-maker PnL and built Python (Streamlit) tools to find breaks.',
       'Wrote runbooks for operating the exchange, listing reference data, and halting and settling outcomes.',
