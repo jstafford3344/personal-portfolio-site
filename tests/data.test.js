@@ -67,3 +67,8 @@ test('Billtrust role includes the SFTP client-integration bullet', () => {
   const bt = ROLES.find((r) => r.co === 'Billtrust');
   assert.ok(bt.bullets.some((b) => /SFTP/.test(b) && /client IT teams/.test(b)));
 });
+
+test('Billtrust bullets use technical framing (pipeline, SQL tracing, SFTP ingestion)', () => {
+  const b = ROLES.find((r) => r.co === 'Billtrust').bullets.join(' ');
+  for (const w of ['ETL', 'XML', 'SQL', 'SFTP', 'ingestion']) assert.match(b, new RegExp(w), w);
+});

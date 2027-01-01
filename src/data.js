@@ -65,9 +65,9 @@ export const ROLES = [
     co: 'Billtrust', title: 'Senior Client Services Representative', dates: 'Oct 2017 – May 2018',
     start: 2017.75, end: 2018.42, level: 3, short: 'Billtrust',
     bullets: [
-      'Debugged Python scripts and XML parsers that turned billing files into electronic invoices.',
-      'Used SQL to resolve invoice delivery and data integrity issues.',
-      'Partnered with client IT teams to configure SFTP file transfers and resolve billing file processing failures.',
+      'Debugged Python ETL scripts and XML parsers in the pipeline that transformed client billing files into electronic invoices.',
+      'Wrote SQL queries to trace invoice delivery failures and correct billing data integrity issues at the database level.',
+      'Partnered with client IT teams to configure SFTP file transfers and diagnose failures in inbound billing file ingestion.',
     ],
   },
   {
