@@ -94,6 +94,9 @@ export const ALIASES = {
   networking: 'vpn|firewall|fortigate|connectivity|network',
   python: 'python|streamlit', go: '\\bgo\\b', sql: 'sql',
   fix: '\\bfix\\b|ouch|order entry|drop copy', itch: 'itch|market data',
+  protocols: '\\bfix\\b|ouch|itch|order entry|drop copy|market data',
+  'trading protocols': '\\bfix\\b|ouch|itch|order entry|drop copy|market data',
+  performance: 'performance|benchmark', latency: 'latency',
   leadership: 'managed|tech lead|team leader|primary contact|led incident',
   'disaster recovery': 'disaster recovery|dr/bcp|rto', dr: 'disaster recovery|dr/bcp|rto',
   automation: 'automat|ansible|terraform|pipeline',
@@ -111,7 +114,7 @@ export const TAPE = [
   { label: 'K8S', value: '4 clusters', delta: 'GKE·EKS', tone: 'flat', query: 'kubernetes' },
   { label: 'FLEET', value: '24 hosts', delta: 'DEBIAN', tone: 'flat', query: 'linux' },
   { label: 'OUTCOMES/DAY', value: '20K', delta: '▲', tone: 'up', query: 'leadership' },
-  { label: 'FIX·OUCH·ITCH', value: 'CONNECTED', delta: '●', tone: 'up', query: 'fix' },
+  { label: 'FIX·OUCH·ITCH', value: 'CONNECTED', delta: '●', tone: 'up', query: 'trading protocols' },
   { label: 'NASDAQ', value: 'CEO AWARD', delta: '★', tone: 'flat', query: 'nasdaq' },
 ];
 
@@ -123,9 +126,9 @@ export const BOOK = {
     { name: 'GCP', query: 'gcp' }, { name: 'PostgreSQL', query: 'postgresql' },
   ],
   asks: [
-    { name: 'Python', query: 'python' }, { name: 'Leadership', query: 'leadership' },
-    { name: 'SQL', query: 'sql' }, { name: 'FIX / OUCH', query: 'fix' },
-    { name: 'ITCH / market data', query: 'itch' }, { name: 'Automation', query: 'automation' },
+    { name: 'Python', query: 'python' }, { name: 'SQL', query: 'sql' },
+    { name: 'Trading protocols', query: 'protocols' }, { name: 'Automation', query: 'automation' },
+    { name: 'Performance testing', query: 'performance' }, { name: 'Latency monitoring', query: 'latency' },
     { name: 'Go', query: 'go' }, { name: 'DR / BCP', query: 'dr' },
   ],
 };

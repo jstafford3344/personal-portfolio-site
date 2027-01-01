@@ -39,3 +39,16 @@ test('all search entry points have non-empty queries', () => {
 test('every case study has been reviewed by Joseph before launch', () => {
   for (const c of CASES) assert.equal(c.reviewed, true, c.title);
 });
+
+test('skills book: no Leadership level, one combined trading-protocols level, performance levels', async () => {
+  const { skillDepth } = await import('../src/search.js');
+  const names = BOOK.asks.map((a) => a.name);
+  assert.ok(!names.includes('Leadership'));
+  assert.ok(!names.some((n) => /^FIX \/ OUCH$|^ITCH/.test(n)), 'protocols should be one entry');
+  const proto = BOOK.asks.find((a) => /protocol/i.test(a.name));
+  assert.ok(proto, 'trading protocols entry');
+  assert.equal(skillDepth(ROLES, proto.query, ALIASES), 3); // SRE (ITCH), Trading Ops (FIX), Nasdaq Client Svcs (FIX/OUCH/ITCH)
+  const perf = BOOK.asks.find((a) => /performance/i.test(a.name));
+  assert.ok(perf && skillDepth(ROLES, perf.query, ALIASES) >= 1);
+  assert.equal(BOOK.asks.length, BOOK.bids.length);
+});
