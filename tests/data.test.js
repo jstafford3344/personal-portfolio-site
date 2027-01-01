@@ -56,7 +56,8 @@ test('skills book: no Leadership level, one combined trading-protocols level, pe
 
 test('SRE partner-connectivity bullet says connectivity, not ITCH market data', () => {
   const b = ROLES[0].bullets.find((x) => /market makers and partners/.test(x));
-  assert.equal(b, 'Set up VPN and firewall connectivity for market makers and partners.');
+  assert.match(b, /connectivity/);
+  assert.doesNotMatch(b, /ITCH|market data/);
 });
 
 test('no Sporttrade role mentions FIX (the exchange does not offer it)', () => {
@@ -71,4 +72,17 @@ test('Billtrust role includes the SFTP client-integration bullet', () => {
 test('Billtrust bullets use technical framing (pipeline, SQL tracing, SFTP ingestion)', () => {
   const b = ROLES.find((r) => r.co === 'Billtrust').bullets.join(' ');
   for (const w of ['ETL', 'XML', 'SQL', 'SFTP', 'ingestion']) assert.match(b, new RegExp(w), w);
+});
+
+test('roles use technical framing throughout', () => {
+  const by = (co, t) => ROLES.find((r) => r.co === co && (!t || r.title.startsWith(t))).bullets.join(' ');
+  assert.match(by('Sporttrade', 'Site'), /Designated Contract Market/);
+  assert.match(by('Sporttrade', 'Site'), /on-call/);
+  assert.match(by('Sporttrade', 'Site'), /microservices/);
+  assert.match(by('Sporttrade', 'Lead'), /playbooks/);
+  assert.match(by('Sporttrade', 'Trading'), /reliable messaging protocol/);
+  assert.match(by('Nasdaq Fixed Income', 'Systems'), /UAT/);
+  assert.match(by('Nasdaq Fixed Income', 'Senior'), /credit limit/);
+  assert.match(by('SofterWare'), /MySQL/);
+  assert.match(by('SofterWare'), /churn/);
 });
