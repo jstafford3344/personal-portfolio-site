@@ -89,7 +89,6 @@ test('roles use technical framing throughout', () => {
   const by = (co, t) => ROLES.find((r) => r.co === co && (!t || r.title.startsWith(t))).bullets.join(' ');
   assert.match(by('Sporttrade', 'Site'), /Designated Contract Market/);
   assert.match(by('Sporttrade', 'Site'), /on-call/);
-  assert.match(by('Sporttrade', 'Site'), /microservices/);
   assert.match(by('Sporttrade', 'Lead'), /playbooks/);
   assert.match(by('Sporttrade', 'Trading'), /reliable messaging protocol/);
   assert.match(by('Nasdaq Fixed Income', 'Systems'), /UAT/);
@@ -103,4 +102,11 @@ test('skills book has an incident response level spanning three roles', async ()
   const ir = BOOK.asks.find((a) => a.name === 'Incident response');
   assert.ok(ir, 'incident response entry');
   assert.equal(skillDepth(ROLES, ir.query, ALIASES), 3);
+});
+
+test('SRE role is trimmed to ten bullets and every entry point still finds something', async () => {
+  const { skillDepth } = await import('../src/search.js');
+  assert.equal(ROLES[0].bullets.length, 10);
+  for (const q of [...TAPE.map((t) => t.query), ...BOOK.bids.map((b) => b.query), ...BOOK.asks.map((b) => b.query), ...SUGGESTIONS])
+    assert.ok(skillDepth(ROLES, q, ALIASES) >= 1, `no role matches "${q}"`);
 });
