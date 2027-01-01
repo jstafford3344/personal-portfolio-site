@@ -11,8 +11,8 @@ test('kubernetes matches only the SRE role and marks GKE', () => {
   assert.match(html, /<mark>GKE<\/mark>/);
 });
 
-test('FIX matches Trading Ops and Nasdaq Client Services, not "fixed"', () => {
-  assert.deepEqual(rolesMatching(ROLES, 'FIX', ALIASES), [1, 4]);
+test('FIX matches only Nasdaq Client Services, not "fixed"', () => {
+  assert.deepEqual(rolesMatching(ROLES, 'FIX', ALIASES), [4]);
   assert.equal(buildPattern('fix', ALIASES).test('Nasdaq Fixed Income'), false);
 });
 
