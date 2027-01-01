@@ -97,3 +97,10 @@ test('roles use technical framing throughout', () => {
   assert.match(by('SofterWare'), /MySQL/);
   assert.match(by('SofterWare'), /churn/);
 });
+
+test('skills book has an incident response level spanning three roles', async () => {
+  const { skillDepth } = await import('../src/search.js');
+  const ir = BOOK.asks.find((a) => a.name === 'Incident response');
+  assert.ok(ir, 'incident response entry');
+  assert.equal(skillDepth(ROLES, ir.query, ALIASES), 3);
+});

@@ -113,6 +113,7 @@ export const ALIASES = {
   'performance tuning': 'performance|benchmark|latency|optimi|tuning|right-siz',
   optimization: 'performance|benchmark|latency|optimi|tuning|right-siz',
   latency: 'latency', 'ci/cd': 'ci/cd|jenkins',
+  'incident response': 'incident|on-call|tier 3', incidents: 'incident|on-call|tier 3',
   leadership: 'managed|tech lead|team leader|primary contact|led incident',
   'disaster recovery': 'disaster recovery|dr/bcp|rto', dr: 'disaster recovery|dr/bcp|rto',
   automation: 'automat|ansible|terraform|pipeline',
@@ -144,7 +145,7 @@ export const BOOK = {
   asks: [
     { name: 'Python', query: 'python' }, { name: 'SQL', query: 'sql' },
     { name: 'Trading protocols', query: 'protocols' }, { name: 'Automation', query: 'automation' },
-    { name: 'Performance tuning & optimization', query: 'performance' }, { name: 'CI/CD', query: 'ci/cd' },
+    { name: 'Performance tuning & optimization', query: 'performance' }, { name: 'Incident response', query: 'incident response' },
     { name: 'Go', query: 'go' }, { name: 'DR / BCP', query: 'dr' },
   ],
 };
