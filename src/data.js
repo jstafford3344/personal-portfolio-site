@@ -67,6 +67,7 @@ export const ROLES = [
     bullets: [
       'Debugged Python scripts and XML parsers that turned billing files into electronic invoices.',
       'Used SQL to resolve invoice delivery and data integrity issues.',
+      'Partnered with client IT teams to configure SFTP file transfers and resolve billing file processing failures.',
     ],
   },
   {

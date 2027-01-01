@@ -62,3 +62,8 @@ test('SRE partner-connectivity bullet says connectivity, not ITCH market data', 
 test('no Sporttrade role mentions FIX (the exchange does not offer it)', () => {
   for (const r of ROLES.filter((r) => r.co === 'Sporttrade')) for (const b of r.bullets) assert.doesNotMatch(b, /\bFIX\b/, b);
 });
+
+test('Billtrust role includes the SFTP client-integration bullet', () => {
+  const bt = ROLES.find((r) => r.co === 'Billtrust');
+  assert.ok(bt.bullets.some((b) => /SFTP/.test(b) && /client IT teams/.test(b)));
+});
