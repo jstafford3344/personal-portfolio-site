@@ -82,6 +82,10 @@ export const ROLES = [
   {
     co: 'City Year', title: 'Corps Member, Project & Team Leader', dates: 'Jan 2012 – Jun 2014',
     start: 2012, end: 2014.5, level: 1, short: 'City Year',
+    link: {
+      url: 'https://www.cityyear.org/about',
+      blurb: 'Education nonprofit whose AmeriCorps members serve full-time in public schools as student success coaches.',
+    },
     bullets: ['Served in Philadelphia and Jacksonville, moving from Corps Member to Team Leader.'],
   },
 ];
