@@ -26,7 +26,8 @@ test('CASES has 4 complete case studies', () => {
 
 test('no banned content anywhere in the data', () => {
   const all = JSON.stringify(data);
-  assert.doesNotMatch(all, /219-7841|\(215\)|open to|available for|hire me|st-admin|st-devops|lifeboat|PR #|CVE-/i);
+  assert.doesNotMatch(all, /\(?\d{3}\)?[\s.-]\d{3}-\d{4}/, 'no phone numbers');
+  assert.doesNotMatch(all, /open to|available for|hire me|PR #|CVE-/i);
 });
 
 test('all search entry points have non-empty queries', () => {

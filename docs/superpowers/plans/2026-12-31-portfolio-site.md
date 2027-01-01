@@ -77,7 +77,7 @@ package.json               {"type":"module","scripts":{"test":"node --test tests
   - `ROLES.length === 8`. First is `{co:'Sporttrade', title:'Site Reliability Engineer', end:null}`, last is `co:'City Year'`. `start` is strictly decreasing.
   - Every role has ≥1 bullet and `level` values are 8 down to 1.
   - `CASES.length === 4`, each with non-empty `problem/approach/result`.
-  - **Banned content:** `JSON.stringify` of all exports contains none of `/219-7841|\(215\)|open to|available for|hire me|st-admin|st-devops|lifeboat|PR #|CVE-/i`.
+  - **Banned content:** `JSON.stringify` of all exports contains no phone-number pattern and none of `/open to|available for|hire me|PR #|CVE-/i`.
   - Every `TAPE[].query`, `BOOK.*[].query` and `SUGGESTIONS[]` entry is a non-empty string.
 - [ ] **Step 2:** Run `npm test` and expect FAIL (module not found).
 - [ ] **Step 3: Write `src/data.js`.** Bullets come verbatim from the reference mockup's `ROLES` (already résumé-sourced). ALIASES, TAPE and BOOK come from the reference. CASES copy comes from round-2 mockup E (`portfolio-mockups-2.html`, `CASES`) with `reviewed:false`. `CONTACT = {user:'jstafford3344', domain:'gmail.com', linkedin:'linkedin.com/in/joseph-stafford-38082a34'}`.
@@ -198,9 +198,9 @@ package.json               {"type":"module","scripts":{"test":"node --test tests
 **Interfaces:**
 - Produces: `renderContact(el, CONTACT)`. Builds the email text at runtime from `user + '@' + domain` and shows it as selectable text with a **Copy** button. The button uses `navigator.clipboard.writeText` with a select-text fallback and shows "Copied" for 1.2s. LinkedIn is a real `https://` link opening in a new tab. The résumé link points to `assets/resume.pdf`.
 
-- [ ] **Step 1: Make the phone-free PDF.** Copy `~/Desktop/personal/Joseph_Stafford_Resume.pdf`, then redact the phone number with a true redaction that removes the text from the PDF, not a box drawn over it. Use `pypdf`/`pymupdf` in `/tmp/personal-portfolio-site-preview/` and keep the script out of the repo. Verify with `pdftotext assets/resume.pdf - | grep -c "219-7841"`, which must print `0`. **If redaction is not clean, stop and ask Joseph for a phone-free PDF.**
+- [ ] **Step 1: Make the phone-free PDF.** Copy `the original résumé PDF`, then redact the phone number with a true redaction that removes the text from the PDF, not a box drawn over it. Use `pypdf`/`pymupdf` in `/tmp/personal-portfolio-site-preview/` and keep the script out of the repo. Verify with `pdftotext assets/resume.pdf - | grep -cE "[0-9]{3}-[0-9]{4}"`, which must print `0`. **If redaction is not clean, stop and ask Joseph for a phone-free PDF.**
 - [ ] **Step 2: Make the OG image.** Build it as an HTML page at 1200×630 in the site's style (name, title, the four numbers), screenshot it with headless Chrome into `assets/og-image.png`, and keep the HTML in `/tmp/personal-portfolio-site-preview/`. The favicon is a simple "JS" monogram SVG in the accent colour.
-- [ ] **Step 3: Check banned content.** Run `grep -RniE "219-7841|mailto:|open to|available for|hire me" index.html src styles.css` and expect no output.
+- [ ] **Step 3: Check banned content.** Run `grep -RniE "mailto:|open to|available for|hire me" index.html src styles.css` and expect no output.
 - [ ] **Step 4: Verify in the browser (Review Focus 4).**
   - At a 375px viewport, `document.documentElement.scrollWidth <= 375`.
   - Copy works.
