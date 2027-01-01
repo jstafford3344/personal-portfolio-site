@@ -109,7 +109,10 @@ export const ALIASES = {
   fix: '\\bfix\\b|ouch|order entry|drop copy', itch: 'itch|market data',
   protocols: '\\bfix\\b|ouch|itch|order entry|drop copy|market data',
   'trading protocols': '\\bfix\\b|ouch|itch|order entry|drop copy|market data',
-  performance: 'performance|benchmark', latency: 'latency',
+  performance: 'performance|benchmark|latency|optimi|tuning|right-siz',
+  'performance tuning': 'performance|benchmark|latency|optimi|tuning|right-siz',
+  optimization: 'performance|benchmark|latency|optimi|tuning|right-siz',
+  latency: 'latency', 'ci/cd': 'ci/cd|jenkins',
   leadership: 'managed|tech lead|team leader|primary contact|led incident',
   'disaster recovery': 'disaster recovery|dr/bcp|rto', dr: 'disaster recovery|dr/bcp|rto',
   automation: 'automat|ansible|terraform|pipeline',
@@ -141,7 +144,7 @@ export const BOOK = {
   asks: [
     { name: 'Python', query: 'python' }, { name: 'SQL', query: 'sql' },
     { name: 'Trading protocols', query: 'protocols' }, { name: 'Automation', query: 'automation' },
-    { name: 'Performance testing', query: 'performance' }, { name: 'Latency monitoring', query: 'latency' },
+    { name: 'Performance tuning & optimization', query: 'performance' }, { name: 'CI/CD', query: 'ci/cd' },
     { name: 'Go', query: 'go' }, { name: 'DR / BCP', query: 'dr' },
   ],
 };

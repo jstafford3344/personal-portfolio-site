@@ -54,6 +54,17 @@ test('skills book: no Leadership level, one combined trading-protocols level, pe
   assert.equal(BOOK.asks.length, BOOK.bids.length);
 });
 
+test('skills book: latency folded into one performance tuning & optimization level', async () => {
+  const { searchRoles } = await import('../src/search.js');
+  const names = BOOK.asks.map((a) => a.name);
+  assert.ok(names.includes('Performance tuning & optimization'));
+  assert.ok(!names.some((n) => /latency|performance testing/i.test(n)));
+  const perf = BOOK.asks.find((a) => a.name === 'Performance tuning & optimization');
+  const sre = searchRoles(ROLES, perf.query, ALIASES).roles.find((r) => r.index === 0);
+  const hits = sre.bullets.filter((b) => b.includes('<mark>'));
+  assert.ok(hits.some((b) => /latency/i.test(b)) && hits.some((b) => /benchmark/i.test(b)));
+});
+
 test('SRE partner-connectivity bullet says connectivity, not ITCH market data', () => {
   const b = ROLES[0].bullets.find((x) => /market makers and partners/.test(x));
   assert.match(b, /connectivity/);
